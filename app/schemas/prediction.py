@@ -17,14 +17,16 @@ class ConditionPredictionRequest(BaseModel):
 class ConditionPredictionResponse(BaseModel):
     predicted_condition: str
     confidence: float
-    
+
 class ItemPredictionRequest(BaseModel):
     id: str
     title: str
-    price: float = Field(..., gt=0)
-    initial_quantity: int = Field(..., ge=0)
-    available_quantity: int = Field(..., ge=0)
-    category_id: str
-    accepts_mercadopago: bool
-    shipping: Dict
-    pictures: List
+
+    price: Optional[float] = None
+    initial_quantity: Optional[int] = None
+    available_quantity: Optional[int] = None
+
+    category_id: Optional[str] = None
+    accepts_mercadopago: Optional[bool] = None
+    shipping: Optional[Dict[str, Any]] = None
+    pictures: Optional[List[Any]] = None
